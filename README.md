@@ -100,21 +100,44 @@ Optional:
 
 ## Deployment
 
+### Target setup
+
+- Backend host: Railway
+- Database: Railway Postgres or another managed PostgreSQL provider
+- Frontend host: Vercel
+
+### What to collect first
+
+- Production `DATABASE_URL`
+- Strong `JWT_SECRET`
+- Your admin login email for `ADMIN_EMAILS`
+- Production frontend domain for `CLIENT_ORIGIN`
+- Deployed backend URL for `VITE_API_URL`
+- Optional `OTEL_EXPORTER_OTLP_ENDPOINT` if you want trace export
+
 ### Backend on Railway
 
-1. Create a Railway project and add a PostgreSQL service.
+1. Create a Railway project and attach a PostgreSQL service.
 2. Set `DATABASE_URL`, `JWT_SECRET`, `PORT`, and `CLIENT_ORIGIN` in Railway variables.
-3. Use the backend workspace as the service root.
-4. Run the schema and seed scripts against the Railway database.
-5. Start command: `npm run start --workspace backend`
+3. Set the service root to `backend`.
+4. Deploy the backend with `npm run build --workspace backend` as the build step and `npm run start --workspace backend` as the start command.
+5. Apply `sql/schema.sql` and `sql/seed.sql` to the Railway database.
+6. Verify `GET /api/health` returns `ok` on the live backend.
 
 ### Frontend on Vercel
 
 1. Import the repository into Vercel.
-2. Set `VITE_API_URL` to the Railway backend URL plus `/api`.
-3. Use the `frontend` workspace as the project root.
-4. Build command: `npm run build --workspace frontend`
-5. Output directory: `frontend/dist`
+2. Set the project root to `frontend`.
+3. Set `VITE_API_URL` to the live backend URL plus `/api`.
+4. Build with `npm run build --workspace frontend`.
+5. Publish the `frontend/dist` output.
+6. Confirm React Router refreshes work on deployed routes.
+
+### Final validation
+
+1. Run the backend smoke test against production with `SMOKE_API_BASE`.
+2. Create a test account and verify auth, quests, leaderboard, social, and learning pages.
+3. Confirm the backend writes to PostgreSQL and not to any local database.
 
 ## Notes
 

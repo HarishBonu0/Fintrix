@@ -19,6 +19,7 @@ export const Layout = (): ReactElement => {
   const dispatch = useAppDispatch();
   const user = useAppSelector((state) => state.auth.user);
   const character = useAppSelector((state) => state.game.character);
+  const items = user?.isAdmin ? [...navItems, { to: '/admin', label: 'Admin Portal' }] : navItems;
 
   return (
     <div className="min-h-screen bg-[radial-gradient(circle_at_top,_rgba(251,191,36,0.18),_transparent_36%),linear-gradient(180deg,_#08111f_0%,_#0b1320_50%,_#04070c_100%)] text-slate-100">
@@ -33,6 +34,7 @@ export const Layout = (): ReactElement => {
           <div className="mt-5 rounded-2xl border border-white/10 bg-white/5 p-4">
             <div className="text-sm text-slate-400">Adventurer</div>
             <div className="text-lg font-semibold text-white">{user?.displayName ?? 'Guest'}</div>
+            {user?.isAdmin ? <div className="mt-1 text-xs uppercase tracking-[0.2em] text-amber-300">Admin access</div> : null}
             <div className="mt-3 text-sm text-slate-300">{character?.name ?? 'Create your hero'}</div>
             <div className="mt-4 h-2 overflow-hidden rounded-full bg-slate-800">
               <div className="h-full rounded-full bg-gradient-to-r from-amber-300 via-orange-400 to-emerald-400" style={{ width: `${Math.min(100, (character?.experience_points ?? 0) / ((character?.level ?? 1) * 100) * 100)}%` }} />
@@ -41,7 +43,7 @@ export const Layout = (): ReactElement => {
           </div>
 
           <nav className="mt-6 grid gap-2">
-            {navItems.map((item) => (
+            {items.map((item) => (
               <NavLink key={item.to} to={item.to} className={({ isActive }) => `rounded-2xl px-4 py-3 text-sm transition ${isActive ? 'bg-amber-400 text-slate-950' : 'bg-white/5 text-slate-200 hover:bg-white/10'}`}>
                 {item.label}
               </NavLink>

@@ -9,6 +9,7 @@ import { leaderboardRouter } from './routes/leaderboard.js';
 import { questRouter } from './routes/quests.js';
 import { socialRouter } from './routes/social.js';
 import { learningRouter } from './routes/learning.js';
+import { adminRouter } from './routes/admin.js';
 import { errorHandler, notFound } from './middleware/error.js';
 
 export const app = express();
@@ -33,6 +34,7 @@ app.use('/api/achievements', achievementsRouter);
 app.use('/api/leaderboard', leaderboardRouter);
 app.use('/api/social', socialRouter);
 app.use('/api/learning', learningRouter);
+app.use('/api/admin', adminRouter);
 
 app.use(notFound);
 app.use(errorHandler);

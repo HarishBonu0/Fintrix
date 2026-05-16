@@ -10,6 +10,8 @@ export type AuthenticatedRequest = Request & {
   };
 };
 
+export const isAdminEmail = (email: string): boolean => config.adminEmails.includes(email.toLowerCase());
+
 export const requireAuth = (request: AuthenticatedRequest, response: Response, next: NextFunction): void => {
   const authorization = request.headers.authorization;
 
@@ -43,4 +45,18 @@ export const requireAuth = (request: AuthenticatedRequest, response: Response, n
   } catch {
     response.status(401).json({ message: 'Invalid or expired token.' });
   }
+};
+
+export const requireAdmin = (request: AuthenticatedRequest, response: Response, next: NextFunction): void => {
+  if (!request.user) {
+    response.status(401).json({ message: 'Missing authentication token.' });
+    return;
+  }
+
+  if (!isAdminEmail(request.user.email)) {
+    response.status(403).json({ message: 'Admin access required.' });
+    return;
+  }
+
+  next();
 };

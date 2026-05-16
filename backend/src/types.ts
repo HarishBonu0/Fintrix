@@ -58,6 +58,52 @@ export type AuthUser = {
   id: string;
   email: string;
   displayName: string;
+  isAdmin: boolean;
+};
+
+export type AdminOverview = {
+  totals: {
+    users: number;
+    characters: number;
+    quests: number;
+    achievements: number;
+    completions: number;
+    averageScore: number;
+    acceptedFriendships: number;
+    eventCount: number;
+    learningProfiles: number;
+    usersLast7Days: number;
+    completionsLast7Days: number;
+    activeLearnersLast7Days: number;
+  };
+  completionByCategory: Array<{ category: string; completions: number; avgScore: number }>;
+  activityTrend: Array<{ day: string; completions: number; avgScore: number }>;
+  recentSignups: Array<{
+    userId: string;
+    email: string;
+    displayName: string;
+    createdAt: string;
+    level: number;
+    netWorth: number;
+    savingRate: number;
+    completedQuests: number;
+  }>;
+  topPlayers: Array<{
+    userId: string;
+    displayName: string;
+    level: number;
+    netWorth: number;
+    savingRate: number;
+    completedQuests: number;
+  }>;
+  recentEvents: Array<{
+    eventType: string;
+    requestPath: string | null;
+    traceId: string | null;
+    actor: string | null;
+    createdAt: string;
+    payload: Record<string, unknown>;
+  }>;
 };
 
 export type LearningProfileRecord = {

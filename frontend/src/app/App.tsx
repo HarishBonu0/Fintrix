@@ -18,6 +18,7 @@ const MiniGamesPage = lazy(async () => import('../pages/MiniGamesPage.js').then(
 const AchievementsPage = lazy(async () => import('../pages/AchievementsPage.js').then((module) => ({ default: module.AchievementsPage })));
 const LeaderboardPage = lazy(async () => import('../pages/LeaderboardPage.js').then((module) => ({ default: module.LeaderboardPage })));
 const SocialPage = lazy(async () => import('../pages/SocialPage.js').then((module) => ({ default: module.SocialPage })));
+const AdminPortalPage = lazy(async () => import('../pages/AdminPortalPage.js').then((module) => ({ default: module.AdminPortalPage })));
 const USER_STORAGE_KEY = 'fintrix-user';
 
 const AppRouter = (): ReactElement => {
@@ -52,6 +53,8 @@ const AppRouter = (): ReactElement => {
     return <AuthPage />;
   }
 
+  const isAdmin = auth.user.isAdmin;
+
   return (
     <Routes>
       <Route element={<Layout />}>
@@ -64,6 +67,16 @@ const AppRouter = (): ReactElement => {
         <Route path="achievements" element={<Suspense fallback={<div className="text-slate-200">Loading achievements...</div>}><AchievementsPage /></Suspense>} />
         <Route path="leaderboard" element={<Suspense fallback={<div className="text-slate-200">Loading leaderboard...</div>}><LeaderboardPage /></Suspense>} />
         <Route path="social" element={<Suspense fallback={<div className="text-slate-200">Loading social...</div>}><SocialPage /></Suspense>} />
+        <Route
+          path="admin"
+          element={
+            isAdmin ? (
+              <Suspense fallback={<div className="text-slate-200">Loading admin portal...</div>}><AdminPortalPage /></Suspense>
+            ) : (
+              <Navigate to="/" replace />
+            )
+          }
+        />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
     </Routes>

@@ -5,6 +5,7 @@ import { hashPassword, signToken, verifyPassword } from '../lib/auth.js';
 import { getCharacterByUserId } from '../lib/queries.js';
 import { ensureLearningProfile } from '../lib/learning.js';
 import { trackEvent } from '../lib/events.js';
+import { config } from '../config.js';
 import type { AuthUser } from '../types.js';
 
 const authSchema = z.object({
@@ -22,7 +23,12 @@ const buildAuthPayload = async (userId: string) => {
     throw new Error('Failed to load user profile after authentication.');
   }
 
-  const authUser: AuthUser = { id: user.id, email: user.email, displayName: user.display_name };
+  const authUser: AuthUser = {
+    id: user.id,
+    email: user.email,
+    displayName: user.display_name,
+    isAdmin: config.adminEmails.includes(user.email.toLowerCase())
+  };
   return { token: signToken(authUser), user: authUser, character };
 };
 
